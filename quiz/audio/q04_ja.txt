@@ -1,0 +1,7 @@
+file 'C:/tmpclaw/v02_B/第04回/a04.mp3'
+file 'C:/tmpclaw/v02_B/第04回/a05.mp3'
+file 'C:/tmpclaw/v02_B/第04回/a06.mp3'
+file 'C:/tmpclaw/v02_B/第04回/a07.mp3'
+file 'C:/tmpclaw/v02_B/第04回/a08.mp3'
+file 'C:/tmpclaw/v02_B/第04回/a09.mp3'
+file 'C:/tmpclaw/v02_B/第04回/a10.mp3'

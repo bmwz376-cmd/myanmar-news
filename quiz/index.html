@@ -1,0 +1,221 @@
+﻿<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2級建築施工管理技士補 問題集 v2</title>
+<style>
+:root{
+  --navy:#0b1f4d; --navy2:#143070; --white:#fff; --bg:#f2f4f9; --text:#13213a; --muted:#5b667d;
+  --border:#d5dbe8; --ok:#1b8a4a; --ok-bg:#e6f6ec; --ng:#c8102e; --ng-bg:#fdecee; --accent:#f5b400;
+  --r:16px; --fs:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:"Yu Gothic UI","Meiryo","Noto Sans JP","Noto Sans Myanmar","Myanmar Text",sans-serif;font-size:var(--fs);line-height:1.6;color:var(--text);background:var(--bg);-webkit-text-size-adjust:100%}
+.my{font-family:"Myanmar Text","Noto Sans Myanmar","Pyidaungsu",sans-serif;line-height:2.2;overflow-wrap:anywhere}
+body.mm{line-height:2.2}
+body.mm .q,body.mm .choice,body.mm .btn,body.mm .exp,body.mm h1,body.mm h2,body.mm header .ttl,body.mm .cap{font-family:"Myanmar Text","Noto Sans Myanmar","Pyidaungsu",sans-serif;line-height:2.2}
+.app{max-width:520px;margin:0 auto;min-height:100%;display:flex;flex-direction:column}
+header{background:var(--navy);color:#fff;padding:12px 14px;display:flex;align-items:center;gap:8px;position:sticky;top:0;z-index:5}
+header .ttl{font-weight:800;font-size:14.5px;line-height:1.25;flex:1;min-width:0;white-space:nowrap;overflow:hidden}
+header .ttl small{white-space:nowrap}
+header .ttl small{display:block;font-weight:500;font-size:12px;opacity:.85}
+body.mm header .ttl{font-size:12.5px;line-height:1.5;white-space:normal;overflow:visible}
+body.mm header .ttl small{display:none}
+.lang{display:flex;flex:0 0 auto;border:2px solid rgba(255,255,255,.7);border-radius:999px;overflow:hidden}
+.lang button{background:transparent;color:#fff;border:0;padding:0 12px;font-size:15px;line-height:1;min-height:44px;min-width:72px;font-weight:700;cursor:pointer;font-family:"Myanmar Text","Noto Sans Myanmar","Yu Gothic UI","Meiryo",sans-serif;white-space:nowrap}
+.lang button.on{background:#fff;color:var(--navy)}
+main{flex:1;padding:14px;display:flex;flex-direction:column;gap:12px}
+.card{background:#fff;border-radius:var(--r);padding:16px 14px;box-shadow:0 2px 10px rgba(11,31,77,.08)}
+h2{font-size:18px;color:var(--navy);margin-bottom:8px}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:15px 16px;font-size:18px;font-weight:800;cursor:pointer;text-align:left;font-family:inherit;line-height:1.4}
+.btn.primary{background:var(--navy);color:#fff}
+.btn.second{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+.btn.warn{background:var(--accent);color:var(--navy)}
+.btn .sub{display:block;font-size:14px;font-weight:500;opacity:.85;margin-top:2px}
+.btn:disabled{opacity:.45;cursor:default}
+.stack{display:flex;flex-direction:column;gap:10px}
+.prog{height:10px;background:var(--border);border-radius:999px;overflow:hidden}
+.prog>i{display:block;height:100%;background:var(--navy);width:0;transition:width .3s}
+.meta{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);margin-bottom:6px;font-weight:700}
+.tag{display:inline-block;background:#e8ecf7;color:var(--navy);border-radius:6px;padding:2px 8px;font-size:13px;font-weight:700;margin-bottom:8px;margin-right:6px}
+.q{font-size:19px;font-weight:700;line-height:1.65}
+.choices{display:flex;flex-direction:column;gap:10px}
+.choice{display:flex;gap:10px;align-items:flex-start;width:100%;background:#fff;border:2px solid var(--border);border-radius:14px;padding:12px 10px;font-size:16.5px;line-height:1.55;text-align:left;cursor:pointer;font-family:inherit;color:var(--text)}
+.choice .n{flex:0 0 30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:15px;margin-top:2px}
+.choice .t{flex:1;min-width:0;overflow-wrap:anywhere}
+.choice.ok{border-color:var(--ok);background:var(--ok-bg)}
+.choice.ok .n{background:var(--ok)}
+.choice.ng{border-color:var(--ng);background:var(--ng-bg)}
+.choice.ng .n{background:var(--ng)}
+.choice.dim{opacity:.55}
+.choice:disabled{cursor:default}
+.banner{border-radius:14px;padding:12px 14px;font-weight:800;font-size:19px;display:flex;align-items:center;gap:10px}
+.banner.ok{background:var(--ok);color:#fff}
+.banner.ng{background:var(--ng);color:#fff}
+/* 解説 */
+.exp{font-size:16px;line-height:1.75}
+.exp h2{font-size:17px;border-left:5px solid var(--navy);padding-left:8px;margin:0 0 10px}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.gal figure{margin:0;background:#f7f8fc;border-radius:12px;overflow:hidden;border:1px solid var(--border)}
+.gal img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;cursor:zoom-in;background:#dde}
+.gal figcaption{font-size:12px;line-height:1.5;padding:6px 8px;color:var(--text)}
+body.mm .gal figcaption{line-height:1.9;font-size:11.5px}
+.gal .src{display:block;font-size:10px;color:var(--muted);margin-top:2px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sec{margin-top:12px;padding:10px 12px;border-radius:12px;background:#f7f8fc;border-left:5px solid var(--navy)}
+.sec.why{border-color:var(--ng);background:#fff5f6}
+.sec.basis{border-color:#1f6fb2;background:#f0f6fc}
+.sec.site{border-color:#d9850b;background:#fff8ec}
+.sec.plus{border-color:var(--ok);background:var(--ok-bg)}
+.sec .h{font-weight:800;font-size:15px;margin-bottom:4px;display:flex;align-items:center;gap:6px}
+.sec .h .num{display:inline-flex;width:22px;height:22px;border-radius:50%;background:var(--navy);color:#fff;font-size:13px;align-items:center;justify-content:center;flex:0 0 22px}
+.sec.why .h .num{background:var(--ng)}.sec.basis .h .num{background:#1f6fb2}.sec.site .h .num{background:#d9850b}.sec.plus .h .num{background:var(--ok)}
+.sec p{font-size:15.5px}
+.audio{display:flex;gap:8px;margin-top:14px}
+.audio button{flex:1;border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:12px;padding:12px 8px;font-size:16px;font-weight:800;cursor:pointer;font-family:inherit;line-height:1.3}
+.audio button.on{background:var(--navy);color:#fff}
+.audio button small{display:block;font-size:11px;font-weight:500;opacity:.8}
+.sticky{position:sticky;bottom:0;background:linear-gradient(180deg,rgba(242,244,249,0),var(--bg) 30%);padding:10px 0 4px}
+.foot .nl{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:8px;font-size:12px;font-weight:700;color:var(--navy)}.foot .nl img{height:22px}.foot{padding:10px 16px 20px;font-size:12px;color:var(--muted);text-align:center}
+/* 拡大 */
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;z-index:50;flex-direction:column;align-items:center;justify-content:center;padding:10px}
+#lb.on{display:flex}
+#lb img{max-width:100%;max-height:78vh;object-fit:contain;border-radius:8px}
+#lb .c{color:#fff;font-size:14px;margin-top:10px;text-align:center;line-height:1.6}
+#lb .s{color:#bbb;font-size:11px;margin-top:4px;text-align:center;overflow-wrap:anywhere}
+#lb .x{position:absolute;top:10px;right:12px;color:#fff;font-size:30px;background:none;border:0;cursor:pointer}
+.list{list-style:none;display:flex;flex-direction:column;gap:6px}
+.list li{display:flex;gap:10px;align-items:center;font-size:15px;padding:8px 10px;border-radius:10px;background:#f7f8fc}
+.list li .m{flex:0 0 28px;height:28px;border-radius:50%;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px}
+.list li.ok .m{background:var(--ok)}.list li.ng .m{background:var(--ng)}
+.list li .tx{flex:1;line-height:1.45}
+.score{text-align:center}
+.score .big{font-size:56px;font-weight:900;color:var(--navy);line-height:1.1}
+.score .big small{font-size:22px;font-weight:700}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;text-align:center}
+.stats div{background:#f7f8fc;border-radius:12px;padding:10px 4px}
+.stats b{display:block;font-size:24px;color:var(--navy)}
+.stats span{font-size:11px;color:var(--muted);line-height:1.3;display:block}
+.hidden{display:none!important}
+.lang button{white-space:nowrap;min-width:64px}
+#lang-mm{font-size:13px;line-height:1.2;padding:6px 10px}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <img src="img/nl_logo.png" alt="NL-DG" style="height:40px;width:auto;margin-right:6px;flex:none"><div class="ttl" id="ttl">2級建築施工管理技士補<small id="sub">第一次検定 問題集</small></div>
+  <div class="lang"><button id="lang-ja" class="on">日本語</button><button id="lang-mm">မြန်မာ</button></div>
+</header>
+<main id="main"></main>
+<div class="foot" id="foot"><div class="nl"><img src="img/nl_logo.png" alt="">株式会社NL-DG　全<span id="qcount"></span>問</div></div>
+</div>
+<div id="lb"><button class="x" id="lb-x">×</button><img id="lb-img" alt=""><div class="c" id="lb-c"></div><div class="s" id="lb-s"></div></div>
+<audio id="player"></audio>
+
+<script src="questions_v2.js"></script>
+<script>
+const I18N={
+ ja:{title:"2級建築施工管理技士補",subtitle:"第一次検定 問題集",practice:"練習する",practice_s:"1問ずつ・答え合わせと解説",test:"テストする",test_s:"全問を解いてから採点",review:"弱点を復習する",review_s:"間違えた問題だけ",nowrong:"間違えた問題はありません",progress:"学習の進み具合",seen:"解いた問題",correct:"正解（累計）",wrong:"誤答（累計）",q:"問",of:"/",correct_b:"正解！",wrong_b:"不正解",ans_is:"正解は",exp:"解説",why:"なぜ正解／誤りか",basis:"根拠（法令・JIS・仕様書）",site:"現場ではこう見える",plus:"関連して覚える1点",photos:"写真で確認（タップで拡大）",listen_ja:"▶ 日本語で聞く",listen_mm:"▶ ミャンマー語で聞く",stop:"■ 停止",next:"次の問題へ",finish:"結果を見る",result:"結果",score_msg:(c,n)=>`${n}問中 ${c}問 正解`,perfect:"全問正解！すばらしい",good:"よくできました",keep:"間違えた問題を復習しましょう",again:"もう一度",review_wrong:"間違えた問題を復習",home_b:"ホームへ",reset:"進捗をリセット",reset_q:"この端末に保存した進捗を消します。よろしいですか？",quit:"中断",list:"回答一覧",foot:"NL-DG 内部版 / 外部通信なし / 進捗はこの端末にのみ保存。写真は各出典のライセンスに従う。"},
+ mm:{title:"၂ တန်း ဆောက်လုပ်ရေး စီမံ (技士補)",subtitle:"ပထမအဆင့် စစ်ဆေးမှု မေးခွန်းစု (ရှင်းလင်းချက်၊ ဓာတ်ပုံ၊ အသံ ပါ)",practice:"လေ့ကျင့်မည်",practice_s:"တစ်ပုဒ်ချင်း · အဖြေစစ် နှင့် ရှင်းလင်းချက်",test:"စာမေးပွဲ ဖြေမည်",test_s:"အားလုံး ဖြေပြီးမှ အမှတ်ပေး",review:"အားနည်းချက် ပြန်လေ့ကျင့်",review_s:"မှားခဲ့သော မေးခွန်းများသာ",nowrong:"မှားခဲ့သော မေးခွန်း မရှိပါ",progress:"လေ့လာမှု တိုးတက်မှု",seen:"ဖြေပြီး",correct:"မှန် (စုစုပေါင်း)",wrong:"မှား (စုစုပေါင်း)",q:"မေးခွန်း",of:"/",correct_b:"မှန်ပါသည်!",wrong_b:"မှားပါသည်",ans_is:"အဖြေမှန်မှာ",exp:"ရှင်းလင်းချက်",why:"ဘာကြောင့် မှန်/မှား လဲ",basis:"အခြေခံ အထောက်အထား (ဥပဒေ၊ JIS၊ စံ)",site:"လုပ်ငန်းခွင် မှာ ဒီလို မြင်ရတယ်",plus:"ဆက်စပ်ပြီး မှတ်ရမယ့် အချက် ၁ ခု",photos:"ဓာတ်ပုံ ဖြင့် ကြည့်ပါ (နှိပ်ပြီး ချဲ့)",listen_ja:"▶ ဂျပန်လို နားထောင်",listen_mm:"▶ မြန်မာလို နားထောင်",stop:"■ ရပ်",next:"နောက်မေးခွန်း",finish:"ရလဒ် ကြည့်မည်",result:"ရလဒ်",score_msg:(c,n)=>`${n} ပုဒ်တွင် ${c} ပုဒ် မှန်`,perfect:"အားလုံး မှန်ပါသည်! အလွန်ကောင်းပါသည်",good:"ကောင်းပါသည်",keep:"မှားခဲ့သည်များကို ပြန်လေ့ကျင့်ကြပါစို့",again:"ထပ်လုပ်မည်",review_wrong:"မှားခဲ့သည်များ ပြန်လေ့ကျင့်",home_b:"ပင်မသို့",reset:"တိုးတက်မှု ဖျက်မည်",reset_q:"ဤစက်တွင် သိမ်းထားသော တိုးတက်မှုကို ဖျက်မည်။ သေချာပါသလား?",quit:"ရပ်မည်",list:"အဖြေ စာရင်း",foot:"NL-DG အတွင်းပိုင်း / အင်တာနက် မလို / တိုးတက်မှုကို ဤစက်တွင်သာ သိမ်းသည်။ ဓာတ်ပုံများသည် ရင်းမြစ် လိုင်စင် အတိုင်း။"}
+};
+const KEY="nldg_quiz_v2";
+let Q=[],lang=(location.hash.match(/lang=(ja|mm)/)||[])[1]||localStorage.getItem(KEY+"_lang")||"ja";
+let state={mode:"home",list:[],i:0,answers:[]};
+const T=k=>I18N[lang][k];const $=s=>document.querySelector(s);
+const player=$("#player");let playing=null;
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{stats:{}}}catch(e){return{stats:{}}}}
+function save(p){localStorage.setItem(KEY,JSON.stringify(p))}
+function wrongIds(){const p=load();return Q.filter(q=>{const s=p.stats[q.id];return s&&s.lastCorrect===false}).map(q=>q.id)}
+function record(id,ok){const p=load();const s=p.stats[id]||{seen:0,correct:0,wrong:0};s.seen++;ok?s.correct++:s.wrong++;s.lastCorrect=ok;p.stats[id]=s;save(p)}
+function renderFoot(){const f=document.getElementById("foot");if(!f)return;f.innerHTML="<div>"+T("foot")+"</div><div class=\"nl\"><img src=\"img/nl_logo.png\" alt=\"\">"+"\u682a\u5f0f\u4f1a\u793e"+"NL-DG\u3000\u5168"+(Q?Q.length:"")+"\u554f</div>"}
+function setLang(l){lang=l;localStorage.setItem(KEY+"_lang",l);$("#lang-ja").classList.toggle("on",l==="ja");$("#lang-mm").classList.toggle("on",l==="mm");document.documentElement.lang=l==="ja"?"ja":"my";document.body.classList.toggle("mm",l==="mm");$("#ttl").childNodes[0].nodeValue=T("title");$("#sub").textContent=T("subtitle");renderFoot();stopAudio();render()}
+$("#lang-ja").onclick=()=>setLang("ja");$("#lang-mm").onclick=()=>setLang("mm");
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function L(q,k){return lang==="mm"&&q[k+"_mm"]?q[k+"_mm"]:q[k]}
+function stopAudio(){player.pause();player.currentTime=0;playing=null;document.querySelectorAll(".audio button").forEach(b=>b.classList.remove("on"));refreshAudioLabels()}
+function refreshAudioLabels(){const bj=$("#au-ja"),bm=$("#au-mm");if(!bj)return;bj.innerHTML=(playing==="ja"?T("stop"):T("listen_ja"))+"<small>日本語</small>";bm.innerHTML=(playing==="mm"?T("stop"):T("listen_mm"))+"<small>မြန်မာ</small>"}
+function toggleAudio(q,l){if(!q.audio||!q.audio[l])return;if(playing===l){stopAudio();return}stopAudio();player.src=q.audio[l];player.play().catch(()=>{});playing=l;$("#au-"+l).classList.add("on");refreshAudioLabels()}
+player.onended=()=>stopAudio();
+
+function render(){const m=$("#main");if(state.mode==="home")return renderHome(m);if(state.mode==="result")return renderResult(m);return renderQ(m)}
+function renderHome(m){
+  const p=load();const ids=Object.keys(p.stats);
+  const seen=ids.length,correct=ids.reduce((a,k)=>a+p.stats[k].correct,0),wrong=ids.reduce((a,k)=>a+p.stats[k].wrong,0);const w=wrongIds();
+  m.innerHTML=`
+  <div class="card"><h2>${T("progress")}</h2>
+    <div class="prog"><i style="width:${Q.length?Math.round(seen/Q.length*100):0}%"></i></div>
+    <div class="meta" style="margin-top:6px"><span>${seen} / ${Q.length}</span><span>${Q.length?Math.round(seen/Q.length*100):0}%</span></div>
+    <div class="stats"><div><b>${seen}</b><span>${T("seen")}</span></div><div><b style="color:var(--ok)">${correct}</b><span>${T("correct")}</span></div><div><b style="color:var(--ng)">${wrong}</b><span>${T("wrong")}</span></div></div></div>
+  <div class="stack">
+    <button class="btn primary" id="b-practice">${T("practice")}<span class="sub">${T("practice_s")}</span></button>
+    <button class="btn second" id="b-test">${T("test")}<span class="sub">${T("test_s")}</span></button>
+    <button class="btn warn" id="b-review" ${w.length?"":"disabled"}>${T("review")}（${w.length}）<span class="sub">${w.length?T("review_s"):T("nowrong")}</span></button>
+  </div>
+  <div style="text-align:center;margin-top:8px"><button id="b-reset" style="background:none;border:0;color:var(--muted);text-decoration:underline;font-size:14px;cursor:pointer;font-family:inherit">${T("reset")}</button></div>`;
+  $("#b-practice").onclick=()=>start("practice",shuffle(Q.map(q=>q.id)));
+  $("#b-test").onclick=()=>start("test",shuffle(Q.map(q=>q.id)));
+  $("#b-review").onclick=()=>start("practice",shuffle(w));
+  $("#b-reset").onclick=()=>{if(confirm(T("reset_q"))){localStorage.removeItem(KEY);render()}};
+}
+function start(mode,ids){stopAudio();state={mode,list:ids,i:0,answers:[]};window.scrollTo(0,0);render()}
+function cur(){return Q.find(q=>q.id===state.list[state.i])}
+function expHTML(q){
+  const e=lang==="mm"?q.exp_mm:q.exp_ja;const my=lang==="mm"?" my":"";
+  const secs=[["why",1],["basis",2],["site",3],["plus",4]].map(([k,n])=>`<div class="sec ${k}"><div class="h"><span class="num">${n}</span>${T(k)}</div><p class="${my}">${esc(e[k])}</p></div>`).join("");
+  const imgs=Array.isArray(q.images)?q.images:[];const gal=imgs.map((im,i)=>`<figure><img src="${im.file}" alt="" data-i="${i}" loading="lazy"><figcaption class="cap${my}">${esc(lang==="mm"?im.caption_mm:im.caption_ja)}<span class="src">${esc(im.source.split(" http")[0])}</span></figcaption></figure>`).join("");
+  return `<div class="card exp"><h2>${T("exp")}</h2>
+    ${imgs.length?`<div style="font-size:13px;color:var(--muted);font-weight:700;margin-bottom:6px">${T("photos")}</div><div class="gal">${gal}</div>`:""}${secs}
+    ${(q.audio&&q.audio.ja)?`<div class="audio"><button id="au-ja">${T("listen_ja")}<small>日本語</small></button><button id="au-mm">${T("listen_mm")}<small>မြန်မာ</small></button></div>`:""}
+  </div>`;
+}
+function renderQ(m){
+  const q=cur(),n=state.list.length,i=state.i;const a=state.answers[i];
+  const revealed=state.mode==="practice"&&a!==undefined;
+  const ch=lang==="mm"&&q.choices_mm?q.choices_mm:q.choices;
+  m.innerHTML=`
+  <div><div class="meta"><span>${T("q")} ${i+1} / ${n}</span><span><button id="b-quit" style="background:none;border:0;color:var(--muted);text-decoration:underline;font-size:14px;cursor:pointer;font-family:inherit">${T("quit")}</button></span></div>
+    <div class="prog"><i style="width:${Math.round(i/n*100)}%"></i></div></div>
+  <div class="card"><span class="tag">${esc(q.no)}</span><span class="tag">${esc(L(q,"cat"))}</span><div class="q">${esc(L(q,"q"))}</div></div>
+  <div class="choices">${ch.map((c,k)=>{let cls="choice";if(revealed){if(k===q.answer)cls+=" ok";else if(k===a)cls+=" ng";else cls+=" dim"}
+    return `<button class="${cls}" data-k="${k}" ${revealed?"disabled":""}><span class="n">${k+1}</span><span class="t">${esc(c)}</span></button>`}).join("")}</div>
+  ${revealed?`<div class="banner ${a===q.answer?"ok":"ng"}">${a===q.answer?"✔ "+T("correct_b"):"✖ "+T("wrong_b")+"　"+T("ans_is")+" "+(q.answer+1)}</div>
+  ${expHTML(q)}
+  <div class="sticky"><button class="btn primary" id="b-next" style="text-align:center">${i+1<n?T("next")+" ▶":T("finish")}</button></div>`:""}`;
+  $("#b-quit").onclick=()=>{stopAudio();state={mode:"home"};render()};
+  if(!revealed){document.querySelectorAll(".choice").forEach(b=>b.onclick=()=>answer(+b.dataset.k))}
+  else{$("#b-next").onclick=next;if($("#au-ja")){$("#au-ja").onclick=()=>toggleAudio(q,"ja");$("#au-mm").onclick=()=>toggleAudio(q,"mm");}
+    document.querySelectorAll(".gal img").forEach(im=>im.onclick=()=>openLB(q.images[+im.dataset.i]))}
+}
+function openLB(im){if(!im)return;$("#lb-img").src=im.file;$("#lb-c").textContent=lang==="mm"?im.caption_mm:im.caption_ja;$("#lb-s").textContent=im.source;$("#lb").classList.add("on")}
+$("#lb").onclick=()=>$("#lb").classList.remove("on");
+function answer(k){const q=cur();state.answers[state.i]=k;record(q.id,k===q.answer);
+  if(state.mode==="test"){next()}else{render();setTimeout(()=>{const e=$(".banner");if(e)e.scrollIntoView({behavior:"smooth",block:"start"})},50)}}
+function next(){stopAudio();if(state.i+1<state.list.length){state.i++;window.scrollTo(0,0);render()}else{state.mode="result";window.scrollTo(0,0);render()}}
+function renderResult(m){
+  const n=state.list.length;const rows=state.list.map((id,i)=>{const q=Q.find(x=>x.id===id);return{q,ok:state.answers[i]===q.answer}});
+  const c=rows.filter(r=>r.ok).length;const w=rows.filter(r=>!r.ok).map(r=>r.q.id);
+  m.innerHTML=`<div class="card score"><h2>${T("result")}</h2><div class="big">${c}<small> / ${n}</small></div>
+    <div style="font-size:16px;color:var(--muted)">${T("score_msg")(c,n)}　${c===n?T("perfect"):(c/n>=0.6?T("good"):T("keep"))}</div></div>
+  <div class="card"><h2>${T("list")}</h2><ul class="list">${rows.map((r,i)=>`<li class="${r.ok?"ok":"ng"}"><span class="m">${r.ok?"✔":"✖"}</span><span class="tx">${i+1}. ${esc(L(r.q,"q"))}</span></li>`).join("")}</ul></div>
+  ${state.mode==="test"&&w.length?rows.filter(r=>!r.ok).map(r=>`<div class="card"><b>${esc(L(r.q,"q"))}</b><div style="color:var(--ok);font-weight:700;margin:4px 0">${T("ans_is")} ${r.q.answer+1}</div></div>${expHTML(r.q).replace(/id="au-(ja|mm)"/g,'data-au="$1" data-q="'+r.q.id+'"')}`).join(""):""}
+  <div class="stack">${w.length?`<button class="btn warn" id="b-rw">${T("review_wrong")}（${w.length}）</button>`:""}
+    <button class="btn second" id="b-again">${T("again")}</button><button class="btn primary" id="b-home" style="text-align:center">${T("home_b")}</button></div>`;
+  if(w.length)$("#b-rw").onclick=()=>start("practice",shuffle(w));
+  $("#b-again").onclick=()=>start(state.mode,shuffle(Q.map(q=>q.id)));
+  $("#b-home").onclick=()=>{stopAudio();state={mode:"home"};render()};
+  document.querySelectorAll("[data-au]").forEach(b=>b.onclick=()=>{const q=Q.find(x=>x.id==b.dataset.q);stopAudio();player.src=q.audio[b.dataset.au];player.play().catch(()=>{})});
+  document.querySelectorAll(".gal img").forEach(im=>{im.onclick=()=>{const q=Q.find(x=>x.images.some(y=>y.file===im.getAttribute("src")));openLB(q.images[+im.dataset.i])}});
+}
+function boot(d){Q=d.questions;const qc=document.getElementById("qcount");if(qc)qc.textContent=Q.length;setLang(lang);shot()}
+// 撮影用: #lang=ja&shot=q1..q5（解説表示）
+function shot(){if(/shot=/.test(location.hash))document.querySelector(".app").style.minHeight="auto";const h=(location.hash.match(/shot=(home|q\d+)/)||[])[1];if(!h)return;if(h==="home"){state={mode:"home"};render();return;}const id=+h.slice(1);start("practice",[id]);const q=cur();answer(q.answer)}
+if(window.QUESTIONS_V2)boot(window.QUESTIONS_V2);else fetch("questions_v2.json").then(r=>r.json()).then(boot).catch(()=>{$("#main").innerHTML='<div class="card">questions_v2.js が読み込めません</div>'});
+</script>
+</body>
+</html>
+
+
+

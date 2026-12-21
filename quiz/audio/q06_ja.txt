@@ -1,0 +1,7 @@
+file 'C:/tmpclaw/v02_C/06/素材/音声/a04.mp3'
+file 'C:/tmpclaw/v02_C/06/素材/音声/a05.mp3'
+file 'C:/tmpclaw/v02_C/06/素材/音声/a06.mp3'
+file 'C:/tmpclaw/v02_C/06/素材/音声/a07.mp3'
+file 'C:/tmpclaw/v02_C/06/素材/音声/a08.mp3'
+file 'C:/tmpclaw/v02_C/06/素材/音声/a09.mp3'
+file 'C:/tmpclaw/v02_C/06/素材/音声/a10.mp3'
