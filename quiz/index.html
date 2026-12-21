@@ -26,6 +26,14 @@ body.mm header .ttl small{display:none}
 .lang{display:flex;flex:0 0 auto;border:2px solid rgba(255,255,255,.7);border-radius:999px;overflow:hidden}
 .lang button{background:transparent;color:#fff;border:0;padding:0 12px;font-size:15px;line-height:1;min-height:44px;min-width:72px;font-weight:700;cursor:pointer;font-family:"Myanmar Text","Noto Sans Myanmar","Yu Gothic UI","Meiryo",sans-serif;white-space:nowrap}
 .lang button.on{background:#fff;color:var(--navy)}
+/* ログイン中ユーザー表示バー（ヘッダー2段目） */
+.ubar{background:var(--navy2);color:#fff;display:flex;align-items:center;justify-content:flex-end;gap:10px;padding:6px 14px;font-size:13px;line-height:1.4;position:sticky;top:64px;z-index:4}
+.ubar .who{flex:1;min-width:0;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ubar .who b{font-weight:800;font-size:14px}
+.ubar .who small{opacity:.8;margin-left:6px}
+.ubar .lo{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.75);border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap;min-height:32px}
+.ubar .lo:active{background:rgba(255,255,255,.15)}
+.ubar .sync{font-size:11px;opacity:.75;white-space:nowrap}
 main{flex:1;padding:14px;display:flex;flex-direction:column;gap:12px}
 .card{background:#fff;border-radius:var(--r);padding:16px 14px;box-shadow:0 2px 10px rgba(11,31,77,.08)}
 h2{font-size:18px;color:var(--navy);margin-bottom:8px}
@@ -100,6 +108,27 @@ body.mm .gal figcaption{line-height:1.9;font-size:11.5px}
 .hidden{display:none!important}
 .lang button{white-space:nowrap;min-width:64px}
 #lang-mm{font-size:13px;line-height:1.2;padding:6px 10px}
+/* ログイン画面 */
+.login{display:flex;flex-direction:column;gap:12px;padding-top:10px}
+.login .hero{text-align:center;padding:14px 8px 6px}
+.login .hero img{height:56px;width:auto}
+.login .hero h1{font-size:19px;color:var(--navy);font-weight:900;line-height:1.4;margin-top:8px}
+.login .hero .mmt{font-size:14px;color:var(--muted);line-height:2;font-family:"Myanmar Text","Noto Sans Myanmar","Pyidaungsu",sans-serif}
+.login label{display:block;font-weight:800;font-size:15px;color:var(--navy);margin-bottom:4px;line-height:1.5}
+.login label .mmt{display:block;font-weight:500;font-size:12.5px;color:var(--muted);line-height:1.9;font-family:"Myanmar Text","Noto Sans Myanmar","Pyidaungsu",sans-serif}
+.login input{display:block;width:100%;border:2px solid var(--border);border-radius:12px;padding:13px 14px;font-size:18px;font-family:inherit;color:var(--text);background:#fff;outline:none;-webkit-appearance:none}
+.login input:focus{border-color:var(--navy)}
+.login .field{margin-bottom:14px}
+.login .err{display:none;background:var(--ng-bg);border:2px solid var(--ng);color:var(--ng);border-radius:12px;padding:10px 12px;font-weight:800;font-size:15px;line-height:1.5;margin-bottom:12px}
+.login .err.on{display:block}
+.login .err .mmt{display:block;font-weight:500;font-size:13px;line-height:1.9;font-family:"Myanmar Text","Noto Sans Myanmar","Pyidaungsu",sans-serif}
+.login .btn{text-align:center}
+.login .btn .mmt{display:block;font-size:13px;font-weight:500;opacity:.9;line-height:1.8;font-family:"Myanmar Text","Noto Sans Myanmar","Pyidaungsu",sans-serif}
+.login .note{font-size:12.5px;color:var(--muted);text-align:center;line-height:1.7}
+.login .note .mmt{display:block;font-family:"Myanmar Text","Noto Sans Myanmar","Pyidaungsu",sans-serif;line-height:1.9}
+.login .devnote{font-size:11.5px;color:#9a6b00;background:#fff8e1;border:1px dashed #e3b400;border-radius:10px;padding:6px 10px;text-align:center}
+.spin{display:inline-block;width:16px;height:16px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:sp .8s linear infinite;vertical-align:-3px;margin-right:6px}
+@keyframes sp{to{transform:rotate(360deg)}}
 </style>
 </head>
 <body>
@@ -108,6 +137,7 @@ body.mm .gal figcaption{line-height:1.9;font-size:11.5px}
   <img src="img/nl_logo.png" alt="NL-DG" style="height:40px;width:auto;margin-right:6px;flex:none"><div class="ttl" id="ttl">2級建築施工管理技士補<small id="sub">第一次検定 問題集</small></div>
   <div class="lang"><button id="lang-ja" class="on">日本語</button><button id="lang-mm">မြန်မာ</button></div>
 </header>
+<div class="ubar hidden" id="ubar"><span class="who" id="who"></span><span class="sync" id="sync"></span><button class="lo" id="b-logout">ログアウト</button></div>
 <main id="main"></main>
 <div class="foot" id="foot"><div class="nl"><img src="img/nl_logo.png" alt="">株式会社NL-DG　全<span id="qcount"></span>問</div></div>
 </div>
@@ -116,13 +146,40 @@ body.mm .gal figcaption{line-height:1.9;font-size:11.5px}
 
 <script src="questions_v2.js"></script>
 <script>
+/* ===== 認証・記録 API（GAS ウェブアプリ URL。デプロイ後に差し替え） ===== */
+const API_URL = "https://script.google.com/macros/s/AKfycbxy5UhVkvCUyOonXdgijwqYBfPkJqtzgBUV-HwCjkjCrKKLrt2kDs4R8YgchONp8z4k2g/exec";
+const MOCK = !/^https?:\/\//.test(API_URL);           // 未設定なら開発用モック
+const AUTH_KEY = "nldg_quiz_v2_auth";                 // {token,id,name_ja,name_mm,cohort,exp}
+const QUEUE_KEY = "nldg_quiz_v2_queue";               // 未送信の記録配列
+const TOKEN_TTL = 24*60*60*1000;                       // 24時間
+
 const I18N={
- ja:{title:"2級建築施工管理技士補",subtitle:"第一次検定 問題集",practice:"練習する",practice_s:"1問ずつ・答え合わせと解説",test:"テストする",test_s:"全問を解いてから採点",review:"弱点を復習する",review_s:"間違えた問題だけ",nowrong:"間違えた問題はありません",progress:"学習の進み具合",seen:"解いた問題",correct:"正解（累計）",wrong:"誤答（累計）",q:"問",of:"/",correct_b:"正解！",wrong_b:"不正解",ans_is:"正解は",exp:"解説",why:"なぜ正解／誤りか",basis:"根拠（法令・JIS・仕様書）",site:"現場ではこう見える",plus:"関連して覚える1点",photos:"写真で確認（タップで拡大）",listen_ja:"▶ 日本語で聞く",listen_mm:"▶ ミャンマー語で聞く",stop:"■ 停止",next:"次の問題へ",finish:"結果を見る",result:"結果",score_msg:(c,n)=>`${n}問中 ${c}問 正解`,perfect:"全問正解！すばらしい",good:"よくできました",keep:"間違えた問題を復習しましょう",again:"もう一度",review_wrong:"間違えた問題を復習",home_b:"ホームへ",reset:"進捗をリセット",reset_q:"この端末に保存した進捗を消します。よろしいですか？",quit:"中断",list:"回答一覧",foot:"NL-DG 内部版 / 外部通信なし / 進捗はこの端末にのみ保存。写真は各出典のライセンスに従う。"},
- mm:{title:"၂ တန်း ဆောက်လုပ်ရေး စီမံ (技士補)",subtitle:"ပထမအဆင့် စစ်ဆေးမှု မေးခွန်းစု (ရှင်းလင်းချက်၊ ဓာတ်ပုံ၊ အသံ ပါ)",practice:"လေ့ကျင့်မည်",practice_s:"တစ်ပုဒ်ချင်း · အဖြေစစ် နှင့် ရှင်းလင်းချက်",test:"စာမေးပွဲ ဖြေမည်",test_s:"အားလုံး ဖြေပြီးမှ အမှတ်ပေး",review:"အားနည်းချက် ပြန်လေ့ကျင့်",review_s:"မှားခဲ့သော မေးခွန်းများသာ",nowrong:"မှားခဲ့သော မေးခွန်း မရှိပါ",progress:"လေ့လာမှု တိုးတက်မှု",seen:"ဖြေပြီး",correct:"မှန် (စုစုပေါင်း)",wrong:"မှား (စုစုပေါင်း)",q:"မေးခွန်း",of:"/",correct_b:"မှန်ပါသည်!",wrong_b:"မှားပါသည်",ans_is:"အဖြေမှန်မှာ",exp:"ရှင်းလင်းချက်",why:"ဘာကြောင့် မှန်/မှား လဲ",basis:"အခြေခံ အထောက်အထား (ဥပဒေ၊ JIS၊ စံ)",site:"လုပ်ငန်းခွင် မှာ ဒီလို မြင်ရတယ်",plus:"ဆက်စပ်ပြီး မှတ်ရမယ့် အချက် ၁ ခု",photos:"ဓာတ်ပုံ ဖြင့် ကြည့်ပါ (နှိပ်ပြီး ချဲ့)",listen_ja:"▶ ဂျပန်လို နားထောင်",listen_mm:"▶ မြန်မာလို နားထောင်",stop:"■ ရပ်",next:"နောက်မေးခွန်း",finish:"ရလဒ် ကြည့်မည်",result:"ရလဒ်",score_msg:(c,n)=>`${n} ပုဒ်တွင် ${c} ပုဒ် မှန်`,perfect:"အားလုံး မှန်ပါသည်! အလွန်ကောင်းပါသည်",good:"ကောင်းပါသည်",keep:"မှားခဲ့သည်များကို ပြန်လေ့ကျင့်ကြပါစို့",again:"ထပ်လုပ်မည်",review_wrong:"မှားခဲ့သည်များ ပြန်လေ့ကျင့်",home_b:"ပင်မသို့",reset:"တိုးတက်မှု ဖျက်မည်",reset_q:"ဤစက်တွင် သိမ်းထားသော တိုးတက်မှုကို ဖျက်မည်။ သေချာပါသလား?",quit:"ရပ်မည်",list:"အဖြေ စာရင်း",foot:"NL-DG အတွင်းပိုင်း / အင်တာနက် မလို / တိုးတက်မှုကို ဤစက်တွင်သာ သိမ်းသည်။ ဓာတ်ပုံများသည် ရင်းမြစ် လိုင်စင် အတိုင်း။"}
+ ja:{title:"2級建築施工管理技士補",subtitle:"第一次検定 問題集",practice:"練習する",practice_s:"1問ずつ・答え合わせと解説",test:"テストする",test_s:"全問を解いてから採点",review:"弱点を復習する",review_s:"間違えた問題だけ",nowrong:"間違えた問題はありません",progress:"学習の進み具合",seen:"解いた問題",correct:"正解（累計）",wrong:"誤答（累計）",q:"問",of:"/",correct_b:"正解！",wrong_b:"不正解",ans_is:"正解は",exp:"解説",why:"なぜ正解／誤りか",basis:"根拠（法令・JIS・仕様書）",site:"現場ではこう見える",plus:"関連して覚える1点",photos:"写真で確認（タップで拡大）",listen_ja:"▶ 日本語で聞く",listen_mm:"▶ ミャンマー語で聞く",stop:"■ 停止",next:"次の問題へ",finish:"結果を見る",result:"結果",score_msg:(c,n)=>`${n}問中 ${c}問 正解`,perfect:"全問正解！すばらしい",good:"よくできました",keep:"間違えた問題を復習しましょう",again:"もう一度",review_wrong:"間違えた問題を復習",home_b:"ホームへ",reset:"進捗をリセット",reset_q:"この端末に保存した進捗を消します。よろしいですか？",quit:"中断",list:"回答一覧",foot:"NL-DG 受講生専用版 / 学習記録は NL-DG のサーバーへ送信されます / 写真は各出典のライセンスに従う。",
+   logout:"ログアウト",logout_q:"ログアウトしますか？",cohort:"期",pending:(n)=>`未送信 ${n}件`},
+ mm:{title:"၂ တန်း ဆောက်လုပ်ရေး စီမံ (技士補)",subtitle:"ပထမအဆင့် စစ်ဆေးမှု မေးခွန်းစု (ရှင်းလင်းချက်၊ ဓာတ်ပုံ၊ အသံ ပါ)",practice:"လေ့ကျင့်မည်",practice_s:"တစ်ပုဒ်ချင်း · အဖြေစစ် နှင့် ရှင်းလင်းချက်",test:"စာမေးပွဲ ဖြေမည်",test_s:"အားလုံး ဖြေပြီးမှ အမှတ်ပေး",review:"အားနည်းချက် ပြန်လေ့ကျင့်",review_s:"မှားခဲ့သော မေးခွန်းများသာ",nowrong:"မှားခဲ့သော မေးခွန်း မရှိပါ",progress:"လေ့လာမှု တိုးတက်မှု",seen:"ဖြေပြီး",correct:"မှန် (စုစုပေါင်း)",wrong:"မှား (စုစုပေါင်း)",q:"မေးခွန်း",of:"/",correct_b:"မှန်ပါသည်!",wrong_b:"မှားပါသည်",ans_is:"အဖြေမှန်မှာ",exp:"ရှင်းလင်းချက်",why:"ဘာကြောင့် မှန်/မှား လဲ",basis:"အခြေခံ အထောက်အထား (ဥပဒေ၊ JIS၊ စံ)",site:"လုပ်ငန်းခွင် မှာ ဒီလို မြင်ရတယ်",plus:"ဆက်စပ်ပြီး မှတ်ရမယ့် အချက် ၁ ခု",photos:"ဓာတ်ပုံ ဖြင့် ကြည့်ပါ (နှိပ်ပြီး ချဲ့)",listen_ja:"▶ ဂျပန်လို နားထောင်",listen_mm:"▶ မြန်မာလို နားထောင်",stop:"■ ရပ်",next:"နောက်မေးခွန်း",finish:"ရလဒ် ကြည့်မည်",result:"ရလဒ်",score_msg:(c,n)=>`${n} ပုဒ်တွင် ${c} ပုဒ် မှန်`,perfect:"အားလုံး မှန်ပါသည်! အလွန်ကောင်းပါသည်",good:"ကောင်းပါသည်",keep:"မှားခဲ့သည်များကို ပြန်လေ့ကျင့်ကြပါစို့",again:"ထပ်လုပ်မည်",review_wrong:"မှားခဲ့သည်များ ပြန်လေ့ကျင့်",home_b:"ပင်မသို့",reset:"တိုးတက်မှု ဖျက်မည်",reset_q:"ဤစက်တွင် သိမ်းထားသော တိုးတက်မှုကို ဖျက်မည်။ သေချာပါသလား?",quit:"ရပ်မည်",list:"အဖြေ စာရင်း",foot:"NL-DG သင်တန်းသား သီးသန့် / လေ့လာမှု မှတ်တမ်းကို NL-DG ဆာဗာသို့ ပို့သည် / ဓာတ်ပုံများသည် ရင်းမြစ် လိုင်စင် အတိုင်း။",
+   logout:"ထွက်မည်",logout_q:"ထွက်မှာ သေချာပါသလား?",cohort:"အသုတ်",pending:(n)=>`မပို့ရသေး ${n} ခု`}
+};
+/* ログイン画面の文言（常に日本語＋ミャンマー語を併記） */
+const LG={
+ title:["受講生ログイン","သင်တန်းသား ဝင်ရောက်ရန်"],
+ id:["受講生ID","သင်တန်းသား ID"],
+ pw:["パスワード","စကားဝှက်"],
+ btn:["ログイン","ဝင်မည်"],
+ busy:["確認中…","စစ်ဆေးနေသည်…"],
+ note:["IDとパスワードは NL-DG から配布されたものを入力してください。","ID နှင့် စကားဝှက်ကို NL-DG မှ ပေးထားသည့်အတိုင်း ထည့်ပါ။"],
+ e_empty:["IDとパスワードを入力してください。","ID နှင့် စကားဝှက် ထည့်ပါ။"],
+ e_invalid:["IDまたはパスワードが違います。","ID သို့မဟုတ် စကားဝှက် မှားနေပါသည်။"],
+ e_inactive:["このアカウントは現在使えません。NL-DG にお問い合わせください。","ဤအကောင့်ကို လောလောဆယ် အသုံးမပြုနိုင်ပါ။ NL-DG သို့ ဆက်သွယ်ပါ။"],
+ e_locked:["ログインに連続して失敗したため、しばらく待ってからお試しください。","ဝင်ရောက်မှု ဆက်တိုက် မအောင်မြင်သဖြင့် ခဏစောင့်ပြီး ထပ်ကြိုးစားပါ။"],
+ e_net:["通信エラーです。電波の良い場所で、もう一度お試しください。","ချိတ်ဆက်မှု အမှားဖြစ်နေသည်။ အင်တာနက် ကောင်းသည့်နေရာတွင် ထပ်ကြိုးစားပါ။"],
+ e_expired:["ログインの有効期限が切れました。もう一度ログインしてください。","ဝင်ရောက်မှု သက်တမ်း ကုန်သွားပါပြီ။ ထပ်မံ ဝင်ပါ။"]
 };
 const KEY="nldg_quiz_v2";
 let Q=[],lang=(location.hash.match(/lang=(ja|mm)/)||[])[1]||localStorage.getItem(KEY+"_lang")||"ja";
-let state={mode:"home",list:[],i:0,answers:[]};
+let state={mode:"login",list:[],i:0,answers:[]};
+let auth=null;            // ログイン情報
+let qStart=0;             // 出題時刻（elapsed_sec 用）
+let loginBusy=false,loginErr="";
 const T=k=>I18N[lang][k];const $=s=>document.querySelector(s);
 const player=$("#player");let playing=null;
 function load(){try{return JSON.parse(localStorage.getItem(KEY))||{stats:{}}}catch(e){return{stats:{}}}}
@@ -130,7 +187,7 @@ function save(p){localStorage.setItem(KEY,JSON.stringify(p))}
 function wrongIds(){const p=load();return Q.filter(q=>{const s=p.stats[q.id];return s&&s.lastCorrect===false}).map(q=>q.id)}
 function record(id,ok){const p=load();const s=p.stats[id]||{seen:0,correct:0,wrong:0};s.seen++;ok?s.correct++:s.wrong++;s.lastCorrect=ok;p.stats[id]=s;save(p)}
 function renderFoot(){const f=document.getElementById("foot");if(!f)return;f.innerHTML="<div>"+T("foot")+"</div><div class=\"nl\"><img src=\"img/nl_logo.png\" alt=\"\">"+"\u682a\u5f0f\u4f1a\u793e"+"NL-DG\u3000\u5168"+(Q?Q.length:"")+"\u554f</div>"}
-function setLang(l){lang=l;localStorage.setItem(KEY+"_lang",l);$("#lang-ja").classList.toggle("on",l==="ja");$("#lang-mm").classList.toggle("on",l==="mm");document.documentElement.lang=l==="ja"?"ja":"my";document.body.classList.toggle("mm",l==="mm");$("#ttl").childNodes[0].nodeValue=T("title");$("#sub").textContent=T("subtitle");renderFoot();stopAudio();render()}
+function setLang(l){lang=l;localStorage.setItem(KEY+"_lang",l);$("#lang-ja").classList.toggle("on",l==="ja");$("#lang-mm").classList.toggle("on",l==="mm");document.documentElement.lang=l==="ja"?"ja":"my";document.body.classList.toggle("mm",l==="mm");$("#ttl").childNodes[0].nodeValue=T("title");$("#sub").textContent=T("subtitle");renderFoot();renderUbar();stopAudio();render()}
 $("#lang-ja").onclick=()=>setLang("ja");$("#lang-mm").onclick=()=>setLang("mm");
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
@@ -140,7 +197,119 @@ function refreshAudioLabels(){const bj=$("#au-ja"),bm=$("#au-mm");if(!bj)return;
 function toggleAudio(q,l){if(!q.audio||!q.audio[l])return;if(playing===l){stopAudio();return}stopAudio();player.src=q.audio[l];player.play().catch(()=>{});playing=l;$("#au-"+l).classList.add("on");refreshAudioLabels()}
 player.onended=()=>stopAudio();
 
-function render(){const m=$("#main");if(state.mode==="home")return renderHome(m);if(state.mode==="result")return renderResult(m);return renderQ(m)}
+/* ===== SHA-256（Web Crypto。file:// 等で使えない場合は純JSにフォールバック） ===== */
+async function sha256hex(str){
+  const bytes=new TextEncoder().encode(str);
+  if(window.crypto&&crypto.subtle&&crypto.subtle.digest){
+    try{const buf=await crypto.subtle.digest("SHA-256",bytes);return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("")}catch(e){}
+  }
+  return sha256js(bytes);
+}
+function sha256js(m){
+  const K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+  let H=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+  const l=m.length,bl=l*8,pad=((l+9+63)>>6)<<6,b=new Uint8Array(pad);b.set(m);b[l]=0x80;
+  const dv=new DataView(b.buffer);dv.setUint32(pad-4,bl>>>0);dv.setUint32(pad-8,Math.floor(bl/4294967296));
+  const w=new Uint32Array(64),rr=(x,n)=>(x>>>n)|(x<<(32-n));
+  for(let o=0;o<pad;o+=64){
+    for(let i=0;i<16;i++)w[i]=dv.getUint32(o+i*4);
+    for(let i=16;i<64;i++){const s0=rr(w[i-15],7)^rr(w[i-15],18)^(w[i-15]>>>3),s1=rr(w[i-2],17)^rr(w[i-2],19)^(w[i-2]>>>10);w[i]=(w[i-16]+s0+w[i-7]+s1)>>>0}
+    let [a,b2,c,d,e,f,g,h]=H;
+    for(let i=0;i<64;i++){const S1=rr(e,6)^rr(e,11)^rr(e,25),ch=(e&f)^(~e&g),t1=(h+S1+ch+K[i]+w[i])>>>0,S0=rr(a,2)^rr(a,13)^rr(a,22),mj=(a&b2)^(a&c)^(b2&c),t2=(S0+mj)>>>0;h=g;g=f;f=e;e=(d+t1)>>>0;d=c;c=b2;b2=a;a=(t1+t2)>>>0}
+    H=[H[0]+a,H[1]+b2,H[2]+c,H[3]+d,H[4]+e,H[5]+f,H[6]+g,H[7]+h].map(x=>x>>>0);
+  }
+  return H.map(x=>x.toString(16).padStart(8,"0")).join("");
+}
+
+/* ===== API 呼び出し（GAS は text/plain で JSON を受ける＝プリフライト回避） ===== */
+async function api(payload){
+  if(MOCK)return mockApi(payload);
+  const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),15000);
+  try{
+    const r=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload),signal:ctl.signal,redirect:"follow"});
+    const tx=await r.text();
+    try{return JSON.parse(tx)}catch(e){return{ok:false,error:"bad_response"}}
+  }catch(e){return{ok:false,error:"network"}}
+  finally{clearTimeout(tm)}
+}
+/* 開発用モック：id test01 / pw test1234 で成功。test02 は無効アカウント。#mockfail で通信エラーを再現 */
+const MOCK_HASH="937e8d5fbb48bd4949536cd65b8d35c426b80d2f830c5c308e2cdec422ae2244"; // sha256("test1234")
+async function mockApi(p){
+  await new Promise(r=>setTimeout(r,250));
+  if(/mockfail/.test(location.hash))return{ok:false,error:"network"};
+  if(p.action==="login"){
+    if(p.id==="test02")return{ok:false,error:"inactive"};
+    if(p.id==="test01"&&p.pw_hash===MOCK_HASH)return{ok:true,token:"mock."+Date.now(),id:"test01",name_ja:"テスト 太郎",name_mm:"စမ်းသပ် တာရို",cohort:"2026-01",expires_at:Date.now()+TOKEN_TTL};
+    return{ok:false,error:"invalid"};
+  }
+  if(p.action==="log"||p.action==="batch"){console.log("[mock log]",p.records);return{ok:true,saved:p.records.length}}
+  return{ok:false,error:"unknown_action"};
+}
+
+/* ===== 認証状態 ===== */
+function loadAuth(){try{const a=JSON.parse(localStorage.getItem(AUTH_KEY));if(a&&a.token&&a.exp>Date.now())return a;if(a)localStorage.removeItem(AUTH_KEY);return null}catch(e){return null}}
+function saveAuth(a){localStorage.setItem(AUTH_KEY,JSON.stringify(a))}
+function clearAuth(){localStorage.removeItem(AUTH_KEY)}
+function renderUbar(){const u=$("#ubar");if(!auth){u.classList.add("hidden");return}u.classList.remove("hidden");
+  const nm=lang==="mm"&&auth.name_mm?auth.name_mm:auth.name_ja;
+  $("#who").innerHTML=`<b>${esc(nm)}</b><small>${esc(auth.id)}${auth.cohort?" / "+esc(auth.cohort)+T("cohort"):""}</small>`;
+  $("#b-logout").textContent=T("logout");const n=loadQueue().length;$("#sync").textContent=n?T("pending")(n):"";}
+$("#b-logout").onclick=()=>{if(!confirm(T("logout_q")))return;flushQueue();clearAuth();auth=null;stopAudio();state={mode:"login"};renderUbar();render()};
+async function doLogin(id,pw){
+  if(loginBusy)return;id=(id||"").trim();
+  if(!id||!pw){loginErr="e_empty";render();return}
+  loginBusy=true;loginErr="";render();
+  const pw_hash=await sha256hex(pw);
+  const r=await api({action:"login",id,pw_hash,ua:navigator.userAgent});
+  loginBusy=false;
+  if(r&&r.ok&&r.token){
+    auth={token:r.token,id:r.id||id,name_ja:r.name_ja||id,name_mm:r.name_mm||"",cohort:r.cohort||"",exp:r.expires_at||(r.expires?r.expires*1000:0)||(Date.now()+TOKEN_TTL)};
+    saveAuth(auth);state={mode:"home"};renderUbar();render();flushQueue();return;
+  }
+  const map={invalid:"e_invalid",invalid_credentials:"e_invalid",inactive:"e_inactive",locked:"e_locked",network:"e_net",bad_response:"e_net",expired:"e_expired",token_expired:"e_expired",invalid_token:"e_expired"};
+  loginErr=map[r&&r.error]||"e_invalid";render();
+}
+function renderLogin(m){
+  const e=loginErr?LG[loginErr]:null;
+  m.innerHTML=`<div class="login">
+    <div class="hero"><img src="img/nl_logo.png" alt="NL-DG"><h1>${LG.title[0]}</h1><div class="mmt">${LG.title[1]}</div></div>
+    <form class="card" id="lf" autocomplete="on">
+      <div class="err${e?" on":""}" id="lerr">${e?esc(e[0])+'<span class="mmt">'+esc(e[1])+"</span>":""}</div>
+      <div class="field"><label for="lid">${LG.id[0]}<span class="mmt">${LG.id[1]}</span></label><input id="lid" name="username" type="text" inputmode="latin" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="username" placeholder="例: test01" ${loginBusy?"disabled":""}></div>
+      <div class="field"><label for="lpw">${LG.pw[0]}<span class="mmt">${LG.pw[1]}</span></label><input id="lpw" name="password" type="password" autocomplete="current-password" placeholder="••••••••" ${loginBusy?"disabled":""}></div>
+      <button class="btn primary" type="submit" id="b-login" ${loginBusy?"disabled":""}>${loginBusy?'<span class="spin"></span>'+LG.busy[0]:LG.btn[0]}<span class="mmt">${loginBusy?LG.busy[1]:LG.btn[1]}</span></button>
+    </form>
+    <div class="note">${LG.note[0]}<span class="mmt">${LG.note[1]}</span></div>
+    ${MOCK?'<div class="devnote">開発モード（API 未接続）: test01 / test1234 でログインできます</div>':""}
+  </div>`;
+  const f=$("#lf");f.onsubmit=ev=>{ev.preventDefault();doLogin($("#lid").value,$("#lpw").value)};
+  if(window._lid!==undefined){$("#lid").value=window._lid;$("#lpw").value=window._lpw||""}
+  $("#lid").oninput=()=>window._lid=$("#lid").value;$("#lpw").oninput=()=>window._lpw=$("#lpw").value;
+}
+
+/* ===== 学習記録の送信（失敗時はキューに貯めて次回まとめて送る） ===== */
+function loadQueue(){try{return JSON.parse(localStorage.getItem(QUEUE_KEY))||[]}catch(e){return[]}}
+function saveQueue(q){localStorage.setItem(QUEUE_KEY,JSON.stringify(q.slice(-500)))}
+let flushing=false;
+function logAnswer(rec){
+  rec=Object.assign({ts:new Date().toISOString(),id:auth?auth.id:"",ua:navigator.userAgent.slice(0,160)},rec);
+  const q=loadQueue();q.push(rec);saveQueue(q);renderUbar();
+  flushQueue();
+}
+async function flushQueue(){
+  if(flushing||!auth)return;const q=loadQueue();if(!q.length)return;
+  flushing=true;
+  try{
+    const r=await api({action:q.length===1?"log":"batch",token:auth.token,records:q});
+    if(r&&r.ok){const now=loadQueue();saveQueue(now.slice(q.length));}
+    else if(r&&(r.error==="expired"||r.error==="bad_token"||r.error==="token_expired"||r.error==="invalid_token"||r.error==="inactive")){ /* トークン失効：キューは保持し、再ログインを促す */ clearAuth();auth=null;loginErr="e_expired";state={mode:"login"};renderUbar();render();}
+  }catch(e){}
+  flushing=false;renderUbar();
+}
+window.addEventListener("online",flushQueue);
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")flushQueue()});
+
+function render(){const m=$("#main");if(!auth||state.mode==="login"){state.mode="login";return renderLogin(m)}if(state.mode==="home")return renderHome(m);if(state.mode==="result")return renderResult(m);return renderQ(m)}
 function renderHome(m){
   const p=load();const ids=Object.keys(p.stats);
   const seen=ids.length,correct=ids.reduce((a,k)=>a+p.stats[k].correct,0),wrong=ids.reduce((a,k)=>a+p.stats[k].wrong,0);const w=wrongIds();
@@ -160,7 +329,7 @@ function renderHome(m){
   $("#b-review").onclick=()=>start("practice",shuffle(w));
   $("#b-reset").onclick=()=>{if(confirm(T("reset_q"))){localStorage.removeItem(KEY);render()}};
 }
-function start(mode,ids){stopAudio();state={mode,list:ids,i:0,answers:[]};window.scrollTo(0,0);render()}
+function start(mode,ids){stopAudio();state={mode,list:ids,i:0,answers:[]};qStart=Date.now();window.scrollTo(0,0);render()}
 function cur(){return Q.find(q=>q.id===state.list[state.i])}
 function expHTML(q){
   const e=lang==="mm"?q.exp_mm:q.exp_ja;const my=lang==="mm"?" my":"";
@@ -191,9 +360,10 @@ function renderQ(m){
 }
 function openLB(im){if(!im)return;$("#lb-img").src=im.file;$("#lb-c").textContent=lang==="mm"?im.caption_mm:im.caption_ja;$("#lb-s").textContent=im.source;$("#lb").classList.add("on")}
 $("#lb").onclick=()=>$("#lb").classList.remove("on");
-function answer(k){const q=cur();state.answers[state.i]=k;record(q.id,k===q.answer);
+function answer(k){const q=cur();const ok=k===q.answer;state.answers[state.i]=k;record(q.id,ok);
+  logAnswer({qid:q.id,qno:q.no,correct:ok?1:0,answer:k+1,elapsed_sec:Math.max(0,Math.round((Date.now()-qStart)/1000)),lang,mode:state.mode});
   if(state.mode==="test"){next()}else{render();setTimeout(()=>{const e=$(".banner");if(e)e.scrollIntoView({behavior:"smooth",block:"start"})},50)}}
-function next(){stopAudio();if(state.i+1<state.list.length){state.i++;window.scrollTo(0,0);render()}else{state.mode="result";window.scrollTo(0,0);render()}}
+function next(){stopAudio();if(state.i+1<state.list.length){state.i++;qStart=Date.now();window.scrollTo(0,0);render()}else{state.mode="result";window.scrollTo(0,0);render()}}
 function renderResult(m){
   const n=state.list.length;const rows=state.list.map((id,i)=>{const q=Q.find(x=>x.id===id);return{q,ok:state.answers[i]===q.answer}});
   const c=rows.filter(r=>r.ok).length;const w=rows.filter(r=>!r.ok).map(r=>r.q.id);
@@ -209,13 +379,15 @@ function renderResult(m){
   document.querySelectorAll("[data-au]").forEach(b=>b.onclick=()=>{const q=Q.find(x=>x.id==b.dataset.q);stopAudio();player.src=q.audio[b.dataset.au];player.play().catch(()=>{})});
   document.querySelectorAll(".gal img").forEach(im=>{im.onclick=()=>{const q=Q.find(x=>x.images.some(y=>y.file===im.getAttribute("src")));openLB(q.images[+im.dataset.i])}});
 }
-function boot(d){Q=d.questions;const qc=document.getElementById("qcount");if(qc)qc.textContent=Q.length;setLang(lang);shot()}
-// 撮影用: #lang=ja&shot=q1..q5（解説表示）
-function shot(){if(/shot=/.test(location.hash))document.querySelector(".app").style.minHeight="auto";const h=(location.hash.match(/shot=(home|q\d+)/)||[])[1];if(!h)return;if(h==="home"){state={mode:"home"};render();return;}const id=+h.slice(1);start("practice",[id]);const q=cur();answer(q.answer)}
+function boot(d){Q=d.questions;const qc=document.getElementById("qcount");if(qc)qc.textContent=Q.length;auth=loadAuth();state={mode:auth?"home":"login"};setLang(lang);if(auth)flushQueue();shot()}
+// 撮影用: #shot=login | shot=err（誤パスワードでエラー表示） | shot=home | shot=q1..（モックでログイン済みにして解説表示）
+function shot(){const h=(location.hash.match(/shot=(login|err|home|q\d+)/)||[])[1];if(!h)return;document.querySelector(".app").style.minHeight="auto";
+  if(h==="login"){clearAuth();auth=null;state={mode:"login"};renderUbar();render();return}
+  if(h==="err"){clearAuth();auth=null;state={mode:"login"};renderUbar();render();doLogin("test01","wrongpass");return}
+  if(!auth){auth={token:"mock.shot",id:"test01",name_ja:"テスト 太郎",name_mm:"စမ်းသပ် တာရို",cohort:"2026-01",exp:Date.now()+TOKEN_TTL};saveAuth(auth);renderUbar()}
+  if(h==="home"){state={mode:"home"};render();return}
+  const id=+h.slice(1);start("practice",[id]);const q=cur();answer(q.answer)}
 if(window.QUESTIONS_V2)boot(window.QUESTIONS_V2);else fetch("questions_v2.json").then(r=>r.json()).then(boot).catch(()=>{$("#main").innerHTML='<div class="card">questions_v2.js が読み込めません</div>'});
 </script>
 </body>
 </html>
-
-
-
